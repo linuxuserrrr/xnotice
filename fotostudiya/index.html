@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Название и описание видны в превью ссылки: поменяй их для каждого клиента -->
+<title>Белый угол, фотостудия</title>
+<meta name="description" content="Аренда трёх залов со светом. Цены и бронирование онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fd:'Tenor Sans',Jost,sans-serif;--fw:400;--h1:clamp(48px,6.6vw,90px);--pr:22px;--face:0;--bg:#1b1b1d;--up:#252528;--ink:#f1efec;--soft:#b3b0ad;--line:#414145;--acc:#e6a083;--dark:#1c1613}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);font-weight:var(--fw);line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,4.4vw,54px)}h3{font-size:28px}
+p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
+.band{padding:clamp(56px,8vw,108px) max(18px,calc((100vw - 1200px)/2))}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border:0;background:var(--acc);color:var(--dark);font:500 17px Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .4s}
+.go:hover{filter:brightness(1.08)}
+.chip{min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}
+.chip:hover{border-color:var(--acc)}.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--dark)}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.hero{position:relative;overflow:hidden;padding-top:0;min-height:min(820px,100svh);display:grid;grid-template-rows:auto 1fr;isolation:isolate}
+nav{display:flex;flex-wrap:wrap;gap:4px 34px;padding:22px 0;justify-content:flex-end}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{color:var(--acc)}
+nav a:first-child{margin-right:auto;font-variant-numeric:tabular-nums}
+.say{align-self:center;width:min(500px,44%);padding:20px 0 40px}
+h1{font-size:var(--h1);line-height:.94}
+.say>p{margin:24px 0 30px;max-width:36ch;font-size:19px}
+#open{margin:18px 0 0;font-size:16px;color:var(--soft)}
+#pic{position:absolute;z-index:-1}
+#pic svg{width:100%;height:100%}
+#pic.shot{inset:0 0 0 auto;width:52%}#pic.shot img{width:100%;height:100%;object-fit:cover}
+#play{position:absolute;right:max(18px,calc((100vw - 1200px)/2));bottom:26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+@media(max-width:820px){nav a:not(:first-child):not(:last-child){display:none}.hero{min-height:0;grid-template-rows:auto auto auto auto}.say{width:100%;padding:22px 0 0;order:3}.say>p{margin:18px 0 24px}#pic,#pic.shot{position:relative;inset:auto;order:1;width:calc(100% + 36px);margin:0 -18px;height:min(82vw,440px);overflow:hidden}#play{position:static;order:2;padding-top:14px}}
+#pic{right:0;top:16px;bottom:0;width:60%}#pic svg{-webkit-mask:linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(90deg,transparent,#000 26%)}
+.paper{fill:var(--acc);transition:fill .5s}
+#play button{width:44px;height:44px;border-radius:50%;border:2px solid var(--bg);background:var(--c);cursor:pointer;box-shadow:0 0 0 1px #ffffff4d}#play button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}#play span{padding:4px 12px;background:#1b1b1dd9}
+@media(max-width:820px){#pic{inset:auto;width:calc(100% + 36px)}#pic svg{-webkit-mask:none;mask:none}#play span{padding:0;background:none;width:100%}}
+
+#uslugi{background:var(--up)}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 80px}
+.price h3{margin:0 0 14px}.price .g+.g{margin-top:50px}
+.price p{margin-top:16px;max-width:28ch}
+#classes{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:baseline;padding:17px 0;border-top:1px solid var(--line);text-decoration:none;cursor:pointer;transition:padding .25s,background .25s}
+.g .it:last-child{border-bottom:1px solid var(--line)}
+.it:hover{background:#ffffff0b;padding-inline:14px}
+.it b{font-weight:400;font-size:19px}.it i{font-style:normal;font-family:var(--fd);font-weight:var(--fw);font-size:var(--pr);line-height:1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.it small{font-size:15px;color:var(--soft)}
+#people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:36px 24px;margin-top:46px}
+.face{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;border-radius:var(--face);background:linear-gradient(100deg,var(--up),var(--line) 52%,var(--up));font-family:var(--fd);font-size:clamp(110px,13vw,170px);line-height:1;color:var(--acc)}
+.face img,.face svg{width:100%;height:100%;object-fit:cover}
+#people h3{margin:20px 0 6px;font-size:32px}
+#works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+#works figure{margin:0}#works figcaption{padding:12px 0 14px;color:var(--soft)}
+#works svg,#works img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--up)}
+#raboty{padding-top:0}
+#more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 80px}
+#more ol,#more ul{list-style:none;margin:0;padding:0;counter-reset:n}
+#more li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4px 30px;padding:20px 0;border-top:1px solid var(--line)}#more li:last-child{border-bottom:1px solid var(--line)}
+#more li b{font-family:var(--fd);font-weight:var(--fw);font-size:26px;line-height:1.15}
+#more ol li{grid-template-columns:54px minmax(0,1fr) minmax(0,1.4fr);counter-increment:n}#more ol li::before{content:counter(n);font-family:var(--fd);font-weight:var(--fw);font-size:40px;line-height:.9;color:var(--acc)}
+#kontakty{background:var(--up)}
+.come{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px 88px}
+#addr{margin:26px 0 8px;font-family:var(--fd);font-weight:var(--fw);font-size:clamp(27px,3.2vw,38px);line-height:1.15;text-wrap:balance}
+.links{display:flex;flex-wrap:wrap;gap:6px 28px;margin:20px 0 30px}.links a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:7px}
+dl{display:grid;grid-template-columns:1fr auto;margin:0}dt,dd{margin:0;padding:12px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.td{color:var(--acc);font-weight:500}
+footer{padding:30px max(18px,calc((100vw - 1200px)/2));color:var(--soft);font-size:15px}
+.fix{display:none}
+dialog{max-width:440px;width:calc(100% - 36px);padding:32px;border:1px solid var(--acc);background:var(--up);color:var(--ink)}dialog::backdrop{background:#000a}dialog p{margin:16px 0 26px}
+@media(max-width:820px){.price,.come,#more{grid-template-columns:minmax(0,1fr)}.fix{display:grid;grid-template-columns:auto 1fr;position:sticky;bottom:0;z-index:5;padding-bottom:env(safe-area-inset-bottom,0);background:var(--bg);border-top:1px solid var(--line)}.fix a{min-height:58px}.fix a:first-child{display:flex;align-items:center;padding:0 24px;text-decoration:none}}
+@media(max-width:600px){.brief{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 20px;align-items:center}.brief .face{font-size:54px}.brief h3{margin-top:0!important}#people:has(.brief){gap:20px}#works{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}#more li{grid-template-columns:minmax(0,1fr)}#more ol li{grid-template-columns:44px minmax(0,1fr)}#more ol li span{grid-column:2}}
+</style>
+<script src="salon.js"></script>
+<script src="art.js"></script>
+</head>
+<body>
+<header class="band hero">
+  <nav aria-label="Разделы" id="nav"></nav>
+  <div class="say"><h1 id="name"></h1><p id="about"></p><a class="go" data-book></a><p id="open"></p></div>
+  <div id="pic"></div><div id="play"></div>
+</header>
+<section class="band" id="uslugi"><div class="price"><div><h2 id="t-services"></h2><p class="soft" id="hint"></p><div id="classes" role="group" aria-label="Вариант цены"></div></div><div id="services"></div></div></section>
+<section class="band" id="mastera"><h2 id="t-people"></h2><div id="people"></div></section>
+<section class="band" id="raboty"><h2 id="t-works"></h2><div id="works"></div></section>
+<section class="band" id="podrobno"><div id="more"><h2 id="t-more"></h2><div id="steps"></div></div></section>
+<section class="band" id="kontakty"><div class="come">
+  <div><h2>Как добраться</h2><p id="addr"></p><p class="soft" id="way"></p><div class="links" id="links"></div><a class="go" data-book></a></div>
+  <dl id="hours" aria-label="Часы работы"></dl>
+</div></section>
+<footer id="foot"></footer>
+<div class="fix"><a id="call">Позвонить</a><a class="go" data-book></a></div>
+<dialog id="dlg"><h3>Здесь откроется запись</h3><p>На настоящем сайте эта кнопка ведёт сразу в сервис записи или в переписку. В примере ссылка пока не указана.</p><form method="dialog"><button class="go">Понятно</button></form></dialog>
+<script>
+{
+const S=SALON,A=ART,$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const web=u=>/^(https?:\/\/|tel:)/.test(u||'')?esc(u):'',say=S.button||'Записаться',tel='tel:'+S.phone.replace(/[^+\d]/g,'');
+document.title=S.name;$('name').textContent=S.name;$('about').textContent=S.about;$('call').href=tel;$('addr').textContent=S.address;$('way').textContent=S.way;
+$('foot').textContent=[S.name+'.',S.sample].filter(Boolean).join(' ');$('hint').textContent=S.hint||'';
+const T={services:'Услуги и цены',people:'Мастера',works:'Работы',...S.titles};
+for(const k in T)if($('t-'+k))$('t-'+k).textContent=T[k];
+
+/* Услуги. Если цен несколько, сверху появляется переключатель */
+let cl=0;const money=p=>typeof p=='number'?p.toLocaleString('ru-RU')+'\u00a0₽':esc(p);
+const prices=()=>{$('classes').innerHTML=(S.classes||[]).map((c,i)=>`<button class="chip" type="button" data-c="${i}" aria-pressed="${i==cl}">${esc(c)}</button>`).join('');
+ $('services').innerHTML=S.services.map(g=>`<div class="g"><h3>${esc(g.group)}</h3>${g.items.map(([n,d,p])=>`<a class="it" data-book><b>${esc(n)}</b><i>${money(Array.isArray(p)?p[cl]:p)}</i><small>${esc(d)}</small></a>`).join('')}</div>`).join('');wire()};
+$('classes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cl=+b.dataset.c;prices();$('classes').children[cl].focus()}});
+
+const people=S.masters||[];$('mastera').hidden=!people.length;
+$('people').innerHTML=people.map(([n,w,f],i)=>`<article${f||A.people?'':' class="brief"'}><div class="face">${f?`<img src="${esc(f)}" alt="${esc(n)}">`:A.people?A.people[i%A.people.length]:esc(n[0])}</div><div><h3>${esc(n)}</h3><p class="soft">${esc(w)}</p></div></article>`).join('');
+const works=S.works.length?S.works.map(([f,n])=>[`<img src="${esc(f)}" alt="${esc(n)}" loading="lazy">`,n]):A.works||[];$('raboty').hidden=!works.length;
+$('works').innerHTML=works.map(([h,n])=>`<figure>${h}<figcaption>${esc(n)}</figcaption></figure>`).join('');
+const M=S.more;$('podrobno').hidden=!M;
+if(M){$('t-more').textContent=M.title;const t=M.steps?'ol':'ul';$('steps').innerHTML=`<${t}>${M.items.map(([a,b])=>`<li><b>${esc(a)}</b><span class="soft">${esc(b)}</span></li>`).join('')}</${t}>`;if(!people.length)$('podrobno').style.paddingTop=''}
+$('nav').innerHTML=[[tel,S.phone],['#uslugi',T.services],people.length&&['#mastera',T.people],works.length&&['#raboty',T.works],M&&['#podrobno',M.nav||M.title],['#kontakty','Как добраться']].filter(Boolean).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join('');
+
+if(S.photo){$('pic').className='shot';$('pic').innerHTML=`<img src="${esc(S.photo)}" alt="${esc(S.name)}">`}else{$('pic').innerHTML=A.hero;A.play?.($('play'),$('pic'))}
+
+/* Часы работы и «сейчас открыто» по времени салона */
+const N=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],IN=['в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу','в воскресенье'];
+const mins=s=>{const[h,m]=s.split(':');return h*60+ +m},all=h=>h&&h[0]=='00:00'&&h[1]=='24:00';
+const tick=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:S.timezone,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday),n=p.hour*60+ +p.minute,h=S.hours[d];
+ $('hours').innerHTML=N.map((x,i)=>{const c=i==d?' class="td"':'',q=S.hours[i];return `<dt${c}>${x}</dt><dd${c}>${!q?'выходной':all(q)?'круглосуточно':q.join('–')}</dd>`}).join('');
+ let t='';if(all(h))t='Сейчас открыто, работаем круглосуточно.';
+ else if(h&&n>=mins(h[0])&&n<mins(h[1]))t=`Сейчас открыто, работаем до ${h[1]}.`;
+ else for(let i=0;i<8;i++){const q=(d+i)%7,x=S.hours[q];if(x&&(i||n<mins(x[0]))){t=`Сейчас закрыто, откроемся ${i==0?'сегодня':i==1?'завтра':IN[q]} в ${x[0]}.`;break}}
+ $('open').textContent=t};
+tick();setInterval(tick,60000);
+$('links').innerHTML=[['https://yandex.ru/maps/?text='+encodeURIComponent(S.address),'Открыть на Яндекс Картах'],[tel,S.phone],[S.telegram,'Telegram'],[S.vk,'ВКонтакте'],[S.reviews,'Отзывы']].filter(x=>web(x[0])).map(([u,t])=>`<a href="${web(u)}"${u[0]=='h'?' target="_blank" rel="noopener"':''}>${esc(t)}</a>`).join('');
+
+function wire(){for(const a of document.querySelectorAll('[data-book]')){if(a.matches('.go'))a.textContent=say;if(web(S.book)){a.href=S.book;a.target='_blank';a.rel='noopener'}else{a.href='#';a.setAttribute('role','button');a.onclick=e=>{e.preventDefault();$('dlg').showModal()}}}}
+prices();
+}
+</script>
+</body>
+</html>
