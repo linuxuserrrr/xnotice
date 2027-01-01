@@ -1,6 +1,6 @@
 /* Рисунки фотостудии: съёмочная площадка с бумажным фоном и три зала */
 const ART = (() => {
-  const hero = `<svg viewBox="0 0 900 820" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Съёмочная площадка с бумажным фоном и софтбоксом">
+  const hero = `<svg viewBox="0 0 900 820" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Съёмочная площадка с бумажным фоном и софтбоксом">
   <defs>
     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242427"/><stop offset=".74" stop-color="#2f2f33"/><stop offset=".76" stop-color="#1d1d20"/><stop offset="1" stop-color="#141416"/></linearGradient>
     <linearGradient id="pl"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#1a0f0a" stop-opacity=".42"/></linearGradient>
@@ -9,7 +9,7 @@ const ART = (() => {
     <radialGradient id="sb"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fdf3e6"/><stop offset="1" stop-color="#e3d3c0"/></radialGradient>
     <linearGradient id="ray"><stop offset="0" stop-color="#fff6e8" stop-opacity=".22"/><stop offset="1" stop-color="#fff6e8" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect width="900" height="820" fill="url(#wall)"/>
+  <path d="M-1200-1400H2200V2H-1200Z" fill="#242427"/><rect x="-1200" width="3400" height="820" fill="url(#wall)"/>
   <path d="M296 84V640M836 84V640" stroke="#0d0d0f" stroke-width="9"/><path d="M262 648l34-50 34 50M802 648l34-50 34 50" stroke="#0d0d0f" stroke-width="7" fill="none"/>
   <path id="sheet" class="paper" d="M320 96H812V560Q814 640 884 790H232Q316 640 320 560Z"/><path d="M320 96H812V560Q814 640 884 790H232Q316 640 320 560Z" fill="url(#pl)"/><path d="M320 96H812V560Q814 640 884 790H232Q316 640 320 560Z" fill="url(#pf)"/>
   <rect class="paper" x="306" y="58" width="520" height="44" rx="6"/><rect x="306" y="58" width="520" height="44" rx="6" fill="url(#tb)"/><path d="M284 80h22M826 80h26" stroke="#8c8c92" stroke-width="12"/>
