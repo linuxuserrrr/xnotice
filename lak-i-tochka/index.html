@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лак и точка, студия маникюра</title>
+<meta name="claude:search" content="Пример сайта салона красоты: студия маникюра с услугами, ценами, мастерами, работами, часами и адресом. Кнопка «Записаться» ведёт в YCLIENTS, DIKIDI или мессенджер. Тёмная элегантная страница с веером образцов лака. Шаблон сайта-визитки для салона, барбершопа, бровей или массажа.">
+<!-- Это описание видно в превью ссылки: поменяй вместе с названием выше -->
+<meta name="description" content="Маникюр и педикюр. Услуги, цены и онлайн-запись.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Образцы лака на чёрном: цвет есть только у лака, всё остальное молчит. */
+:root{--bg:#131215;--up:#1c1a1f;--ink:#eee8e5;--soft:#b0a7a7;--line:#3a363d;--pearl:#e3cbc1;--dark:#1a1517}
+:root[data-color=cocoa]{--bg:#1a1210;--up:#251a17;--ink:#f3e9e2;--soft:#bba89f;--line:#46352f;--pearl:#e6c4a8;--dark:#21140f}
+:root[data-color=night]{--bg:#0f141d;--up:#171e2a;--ink:#e9edf2;--soft:#a3adba;--line:#303a49;--pearl:#ccd6e2;--dark:#0f151f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:500;line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(38px,4.6vw,56px)}h3{font-size:30px}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(56px,8vw,112px) max(18px,calc((100vw - 1200px)/2))}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border:0;background:var(--pearl);color:var(--dark);font:500 17px Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.go:hover{filter:brightness(1.08)}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--pearl);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script src="salon.js"></script>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding-top:0;min-height:min(820px,100svh);display:grid;grid-template-rows:auto 1fr;isolation:isolate}
+nav{display:flex;flex-wrap:wrap;gap:4px 34px;padding:22px 0;justify-content:flex-end}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{color:var(--pearl)}
+nav a:first-child{margin-right:auto;font-variant-numeric:tabular-nums}
+.say{align-self:center;width:min(520px,48%);padding:20px 0 40px}
+h1{font-size:clamp(58px,8.4vw,112px);line-height:.92}
+.say p{margin:26px 0 32px;max-width:36ch;font-size:19px}
+#open{margin:18px 0 0;font-size:16px;color:var(--soft)}
+#pic{position:absolute;z-index:-1;right:max(-120px,calc((100vw - 1440px)/2));top:calc(50% + 48px);width:min(740px,58vw);transform:translateY(-50%)}
+#pic svg{display:block;width:100%;height:auto;overflow:visible}
+#pic.shot{inset:0 0 0 auto;width:52%;transform:none}#pic.shot img{width:100%;height:100%;object-fit:cover}
+#pic .ln{width:58%;margin:0 auto;fill:var(--bg);stroke:var(--pearl);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){nav a:not(:first-child):not(:last-child){display:none}.hero{min-height:0;grid-template-rows:auto auto auto}.say{width:100%;padding:12px 0 0;order:2}.say p{margin:20px 0 26px}#pic,#pic.shot{position:relative;inset:auto;order:1;width:calc(100% + 36px);margin:0 -18px;transform:none;height:min(78vw,420px);overflow:hidden}#pic svg{width:150%;margin:-6% 0 0 -6%}#pic .ln{width:60%;height:96%;margin:0 auto}}
+</style>
+<header class="band hero">
+  <nav aria-label="Разделы"><a id="tel"></a><a href="#uslugi">Услуги и цены</a><a href="#mastera">Мастера</a><a href="#raboty" id="nw">Работы</a><a href="#kontakty">Как добраться</a></nav>
+  <div class="say">
+    <h1 id="name"></h1>
+    <p id="about"></p>
+    <a class="go" data-book>Записаться</a>
+    <p id="open"></p>
+  </div>
+  <div id="pic"></div>
+</header>
+
+<style>
+#uslugi{background:var(--up)}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px 80px}
+.price h3{margin:0 0 14px}.price .g+.g{margin-top:52px}
+.price p{margin-top:18px;max-width:28ch}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;cursor:pointer;transition:padding .25s,background .25s}
+.g .it:last-child{border-bottom:1px solid var(--line)}
+.it:hover{background:#ffffff0b;padding-inline:14px}
+.it b{font-weight:400;font-size:19px}.it i{font-style:normal;font:500 27px/1 Cormorant,Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
+.it small{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.price{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="uslugi"><div class="price">
+  <div><h2>Услуги и&nbsp;цены</h2><p class="soft">Нажмите на услугу, чтобы выбрать время.</p></div>
+  <div id="services"></div>
+</div></section>
+
+<style>
+#people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:36px 28px;margin-top:48px}
+.face{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;border-radius:999px 999px 0 0;background:linear-gradient(100deg,var(--up),var(--line) 52%,var(--up));font:400 clamp(110px,13vw,170px)/1 Cormorant,Georgia,serif;color:var(--pearl)}
+.face img{width:100%;height:100%;object-fit:cover}
+#people h3{margin:22px 0 6px;font-size:34px}
+@media(max-width:600px){#people{grid-template-columns:minmax(0,1fr);gap:22px}#people article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 20px;align-items:center}.face{font-size:58px}#people h3{margin-top:0}}
+</style>
+<section class="band" id="mastera"><h2>Мастера</h2><div id="people"></div></section>
+
+<style>
+#raboty{padding-top:0}
+#works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+#works figure{margin:0}#works figcaption{padding:12px 0 14px;color:var(--soft)}
+#works svg,#works img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:radial-gradient(circle at 50% 110%,var(--line),var(--up) 70%)}
+@media(max-width:700px){#works{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}}
+</style>
+<section class="band" id="raboty"><h2>Работы</h2><div id="works"></div></section>
+
+<style>
+#kontakty{background:var(--up)}
+.come{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px 88px}
+#addr{margin:28px 0 8px;font:500 clamp(28px,3.4vw,40px)/1.15 Cormorant,Georgia,serif;text-wrap:balance}
+.links{display:flex;flex-wrap:wrap;gap:6px 28px;margin:22px 0 32px}.links a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:var(--pearl);text-decoration-thickness:1px;text-underline-offset:7px}
+dl{display:grid;grid-template-columns:1fr auto;margin:0}dt,dd{margin:0;padding:12px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.td{color:var(--pearl);font-weight:500}
+footer{padding:30px max(18px,calc((100vw - 1200px)/2));color:var(--soft);font-size:15px}
+.fix{display:none}
+dialog{max-width:440px;width:calc(100% - 36px);padding:32px;border:1px solid var(--pearl);background:var(--up);color:var(--ink)}dialog::backdrop{background:#000a}dialog p{margin:16px 0 26px}
+@media(max-width:820px){.come{grid-template-columns:minmax(0,1fr)}.fix{display:grid;grid-template-columns:auto 1fr;position:sticky;bottom:0;z-index:5;padding-bottom:env(safe-area-inset-bottom,0);background:var(--bg);border-top:1px solid var(--line)}.fix a{min-height:58px}.fix a:first-child{display:flex;align-items:center;padding:0 24px;text-decoration:none}}
+</style>
+<section class="band" id="kontakty"><div class="come">
+  <div><h2>Как добраться</h2><p id="addr"></p><p class="soft" id="way"></p><div class="links" id="links"></div><a class="go" data-book>Записаться</a></div>
+  <dl id="hours" aria-label="Часы работы"></dl>
+</div></section>
+<footer id="foot"></footer>
+<div class="fix"><a id="call">Позвонить</a><a class="go" data-book>Записаться</a></div>
+<dialog id="dlg"><h3>Здесь откроется запись</h3><p>На сайте салона эта кнопка ведёт сразу в YCLIENTS, DIKIDI или в переписку. В примере ссылка пока не указана.</p><form method="dialog"><button class="go">Понятно</button></form></dialog>
+
+<script>
+{
+const S=SALON,$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const web=u=>/^(https?:\/\/|tel:)/.test(u||'')?esc(u):'';
+document.documentElement.dataset.color=S.color; document.title=S.name;
+const tel='tel:'+S.phone.replace(/[^+\d]/g,'');
+$('name').textContent=S.name;$('about').textContent=S.about;$('tel').textContent=S.phone;$('tel').href=$('call').href=tel;
+$('addr').textContent=S.address;$('way').textContent=S.way;
+$('foot').textContent=[S.name+'.',S.sample].filter(Boolean).join(' ');
+
+$('services').innerHTML=S.services.map(g=>`<div class="g"><h3>${esc(g.group)}</h3>${g.items.map(([n,d,p])=>`<a class="it" data-book><b>${esc(n)}</b><i>${typeof p=='number'?p.toLocaleString('ru-RU')+'\u00a0₽':esc(p)}</i><small>${esc(d)}</small></a>`).join('')}</div>`).join('');
+$('people').innerHTML=S.masters.map(([n,w,f])=>`<article><div class="face">${f?`<img src="${esc(f)}" alt="${esc(n)}">`:esc(n[0])}</div><div><h3>${esc(n)}</h3><p class="soft">${esc(w)}</p></div></article>`).join('');
+
+/* Образцы лака. d: рисунок на ногте */
+const C={cherry:['#8e2038','#4b0d1c'],plum:['#5d3156','#2c1329'],ink:['#3b3f52','#171923'],rose:['#d8979a','#a25f66'],milk:['#f5e7df','#cdb3a8'],nude:['#dcb39c','#a87c67'],black:['#3a363c','#0c0b0d'],clay:['#b5624d','#6e3122'],mauve:['#a98497','#664658'],pearl:['#f3dfd6','#b99a95'],pine:['#35524f','#14211f'],red:['#c8313a','#7a1019']};
+const defs='<defs>'+Object.entries(C).map(([k,[a,b]])=>`<linearGradient id="c-${k}"><stop offset="0" stop-color="${b}"/><stop offset=".3" stop-color="${a}"/><stop offset=".62" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')+'<linearGradient id="omb" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#8e2038"/><stop offset=".75" stop-color="#8e2038" stop-opacity="0"/></linearGradient></defs>';
+const T='M-17-2Q-25-88-21-128-14-180 0-184 14-180 21-128 25-88 17-2 0 7-17-2Z';
+const dots=[[-9,-150],[4,-162],[9,-140],[-3,-132],[-13,-118],[7,-112],[14,-124],[-6,-96],[3,-80],[-11,-72],[11,-64],[0,-46]];
+const tip=(k,d)=>`<path d="${T}" fill="url(#c-${k})"/>`+({french:'<path d="M-21-128Q-14-180 0-184 14-180 21-128 0-150-21-128Z" fill="#fff8f3"/>',moon:'<path d="M-17-2Q-20-34 0-40 20-34 17-2 0 7-17-2Z" fill="#e3c1a2"/>',spark:dots.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${1.2+i%3*.7}" fill="#f8e6d8"/>`).join(''),line:'<path d="M5-182Q-5-90 4 4" stroke="#e9cbb0" stroke-width="2" fill="none"/>',omb:`<path d="${T}" fill="url(#omb)"/>`}[d]||'')+'<path d="M-12-22Q-17-92-12-134-8-158-3-166-9-120-8-22Z" fill="#fff" opacity=".34"/>';
+const LN={barber:'<ellipse cx="53" cy="178" rx="15" ry="20" transform="rotate(32 53 178)"/><ellipse cx="147" cy="178" rx="15" ry="20" transform="rotate(-32 147 178)"/><path d="M143 10Q147 30 108 110L70 168 60 161 93 100Q128 24 143 10Z"/><path d="M57 10Q53 30 92 110L130 168 140 161 107 100Q72 24 57 10Z"/><circle cx="100" cy="104" r="3.5"/>',
+ brows:'<path d="M28 74Q86 18 172 58 96 36 28 74z"/><path d="M36 112q64 54 128 0" fill="none"/>'+[...Array(9)].map((_,i)=>{const t=i/8;return `<path d="M${(42+t*116).toFixed(1)} ${(116+Math.sin(t*3.1416)*23).toFixed(1)}q${((t-.5)*14).toFixed(1)} 16 ${((t-.5)*46).toFixed(1)} 30" fill="none"/>`}).join(''),
+ massage:'<path d="M18 184h164M44 192h112"/><ellipse cx="100" cy="162" rx="64" ry="20"/><ellipse cx="104" cy="126" rx="48" ry="17"/><ellipse cx="97" cy="96" rx="33" ry="13"/><path d="M98 83Q92 48 118 16" fill="none"/><path d="M112 30q24-22 44-10-14 22-44 10z"/><path d="M103 50Q76 40 62 54q20 16 41-4z"/>'};
+const W=[['cherry'],['milk','french'],['plum'],['nude'],['black','spark'],['rose'],['ink'],['pearl'],['red'],['mauve','moon'],['cherry','line'],['milk'],['pine'],['clay'],['nude','omb'],['black'],['rose','french'],['plum','spark'],['pearl','line'],['red'],['ink','moon'],['mauve']];
+$('pic').className=S.photo?'shot':'';
+$('pic').innerHTML=S.photo?`<img src="${esc(S.photo)}" alt="${esc(S.name)}">`:S.drawing=='nails'?`<svg viewBox="-310 -310 620 620" role="img" aria-label="Круг с образцами лака">${defs}<circle r="298" fill="#00000052"/>${W.map(([k,d],i)=>`<g transform="rotate(${(i*360/22).toFixed(2)}) translate(0 -108)">${tip(k,d)}</g>`).join('')}<circle r="112" fill="var(--up)" stroke="var(--pearl)"/><circle r="100" fill="none" stroke="var(--line)"/><circle r="15" fill="var(--bg)" stroke="var(--pearl)"/></svg>`:`<svg class="ln" viewBox="0 0 200 200" aria-hidden="true">${LN[S.drawing]||''}</svg>`;
+
+const D=[['Тёмная вишня','cherry',['','','line','','']],['Френч','milk',['french','french','french','french','french']],['Ночная слива','plum',['','spark','','spark','']],['Лунный маникюр','mauve',['moon','moon','moon','moon','moon']],['Омбре','nude',['omb','omb','omb','omb','omb']],['Чёрный с блеском','black',['spark','','spark','','spark']]];
+const art=(k,a)=>`<svg viewBox="0 0 300 300" role="img">${[[52,262,-13,.8],[100,234,-6,.95],[150,224,0,1.02],[200,234,6,.95],[248,262,13,.8]].map(([x,y,r,s],i)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${tip(k,a[i])}</g>`).join('')}</svg>`;
+const draw=!S.works.length&&S.drawing=='nails';
+if(!S.works.length&&!draw)$('raboty').hidden=$('nw').hidden=true;
+$('works').innerHTML=draw?D.map(([n,k,a])=>`<figure>${art(k,a)}<figcaption>${n}</figcaption></figure>`).join(''):S.works.map(([f,n])=>`<figure><img src="${esc(f)}" alt="${esc(n)}" loading="lazy"><figcaption>${esc(n)}</figcaption></figure>`).join('');
+if(draw&&(S.photo))$('works').insertAdjacentHTML('beforebegin',`<svg width="0" height="0" style="position:absolute">${defs}</svg>`);
+
+/* Часы работы и «сейчас открыто» по времени салона */
+const N=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],IN=['в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу','в воскресенье'];
+const mins=s=>{const[h,m]=s.split(':');return h*60+ +m};
+const tick=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:S.timezone,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday),n=p.hour*60+ +p.minute,h=S.hours[d];
+ $('hours').innerHTML=N.map((x,i)=>{const c=i==d?' class="td"':'';return `<dt${c}>${x}</dt><dd${c}>${S.hours[i]?S.hours[i].join('–'):'выходной'}</dd>`}).join('');
+ let t='';if(h&&n>=mins(h[0])&&n<mins(h[1]))t='Сейчас открыто, работаем до '+h[1];
+ else for(let i=0;i<8;i++){const q=(d+i)%7,x=S.hours[q];if(x&&(i||n<mins(x[0]))){t=`Сейчас закрыто, откроемся ${i==0?'сегодня':i==1?'завтра':IN[q]} в ${x[0]}`;break}}
+ $('open').textContent=t+(t?'. Записаться можно и сейчас.':'')};
+tick();setInterval(tick,60000);
+
+$('links').innerHTML=[['https://yandex.ru/maps/?text='+encodeURIComponent(S.address),'Открыть на Яндекс Картах'],[tel,S.phone],[S.telegram,'Telegram'],[S.vk,'ВКонтакте'],[S.reviews,'Отзывы']].filter(x=>web(x[0])).map(([u,t])=>`<a href="${web(u)}"${u[0]=='h'?' target="_blank" rel="noopener"':''}>${esc(t)}</a>`).join('');
+
+const book=web(S.book);
+for(const a of document.querySelectorAll('[data-book]')){
+ if(book){a.href=S.book;a.target='_blank';a.rel='noopener'}
+ else{a.href='#';a.setAttribute('role','button');a.addEventListener('click',e=>{e.preventDefault();$('dlg').showModal()})}}
+}
+</script>
+</body>
+</html>

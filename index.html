@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XNotice для салонов</title>
+<meta name="claude:search" content="Демо-сайт XNotice, сервиса онлайн-записи и учёта для салонов. Посетитель записывается в форме и сразу видит запись в журнале салона, меняет тип салона, отмечает визиты, считает стоимость и заполняет заявку. Тёмная элегантная страница с шёлковым фоном, тонкими линиями и жемчужным акцентом. Похоже на сайт системы бронирования или CRM для барбершопа, маникюра, бровей и массажа.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Чёрный шёлк и жемчуг: почти один тон, тонкие линии, свет только там, где что-то происходит. */
+:root{--bg:#131215;--up:#1b191e;--ink:#eee8e5;--soft:#aea5a5;--line:#39353c;--pearl:#e3cbc1;--dark:#1a1517}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.4vw,68px)}h2{font-size:clamp(36px,4.2vw,52px)}h3{font-size:29px}
+p{margin:0;max-width:58ch}a{color:inherit}
+.band{padding:clamp(56px,8vw,112px) max(18px,calc((100vw - 1200px)/2))}
+.sub{margin-top:16px;color:var(--soft)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--pearl);outline-offset:3px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;background:var(--pearl);color:var(--dark);font-weight:500;text-decoration:none}
+.go:hover{background:#f3e1d9}
+.chip{padding:0 15px;border:1px solid var(--line)}
+.chip:hover{border-color:var(--pearl)}
+.chip[aria-pressed=true]{background:var(--pearl);border-color:var(--pearl);color:var(--dark)}
+label{display:block;color:var(--soft)}
+input,select{width:100%;min-height:46px;padding:0;border:0;border-bottom:1px solid #6b6268;border-radius:0;background:transparent;color:var(--ink)}
+select option{background:var(--up)}
+input::placeholder{color:#8d8487}input:focus,select:focus{outline:0;border-color:var(--pearl);box-shadow:0 1px 0 var(--pearl)}
+.note{font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;padding-top:0;isolation:isolate}
+.silk{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 34px;padding:20px 0}
+nav b{font:500 31px/1 Cormorant,Georgia,serif;margin-right:auto}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{color:var(--pearl)}
+nav .in{padding:0 20px;border:1px solid var(--pearl)}nav .in:hover{background:var(--pearl);color:var(--dark)}
+.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px 72px;align-items:end;padding:clamp(34px,6vw,84px) 0 clamp(30px,4vw,52px)}
+#kinds{display:flex;flex-wrap:wrap;gap:4px 30px;margin-bottom:22px}
+#kinds .chip{padding:0;border:0;border-bottom:1px solid transparent;color:var(--soft);font-size:18px}
+#kinds .chip:hover{color:var(--ink)}#kinds .chip[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--pearl)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;background:#151418f2;border:1px solid var(--line)}
+.glass{padding:30px 36px 26px}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:20px}
+.top h2{font-size:33px;flex:1}
+.top button{width:44px;border:1px solid var(--line);font-size:20px;line-height:1}
+.top button:hover:not(:disabled){border-color:var(--pearl)}.top button:disabled{opacity:.35;cursor:default}
+.heads,.rows{display:grid;grid-template-columns:54px repeat(3,minmax(0,1fr));gap:0 10px}
+.heads b{font:500 21px/1.2 Cormorant,Georgia,serif;padding-bottom:10px;overflow:hidden;text-overflow:ellipsis}
+.rows{position:relative;height:440px}
+.hour{position:absolute;left:0;font-size:14px;line-height:1;color:var(--soft);transform:translateY(-5px);font-variant-numeric:tabular-nums}
+.glow{position:absolute;top:0;bottom:0;left:-27px;width:18px;-webkit-mask:linear-gradient(90deg,transparent,#0006 44%,#000 44% 56%,#0006 56%,transparent);mask:linear-gradient(90deg,transparent,#0006 44%,#000 44% 56%,#0006 56%,transparent)}
+.glow.r{left:auto;right:-27px}
+.col{position:relative;grid-row:1;background:repeating-linear-gradient(#39353c 0 1px,transparent 1px 44px)}
+.free{position:absolute;inset-inline:0;height:22px;min-height:0;padding:0;color:transparent;font-size:14px;line-height:1}
+.free:hover{background:#e3cbc124;color:var(--ink)}
+.bk{position:absolute;inset-inline:0;min-height:0;padding:1px 10px;text-align:left;overflow:hidden;font-size:14px;line-height:1.3;background:#2f2b32;transition:background .2s}
+.bk:hover{background:#3d3840}
+.bk b,.bk span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk b{font-weight:500}.bk span{color:#beb4b5}
+.bk.new{background:var(--pearl);color:var(--dark);animation:lit 1.1s ease-out}.bk.new span{color:#5a494a}
+.bk.no{background:none!important;box-shadow:inset 0 0 0 1px #5a5359;color:var(--soft);text-decoration:line-through}.bk.no span{color:var(--soft)}
+.bk.ok::after{content:"";position:absolute;right:9px;top:6px;width:10px;height:5px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(-45deg)}
+.bk[aria-pressed=true]{outline:1px solid var(--pearl);outline-offset:2px;z-index:2}
+@keyframes lit{from{box-shadow:0 0 0 0 #e3cbc1aa}to{box-shadow:0 0 0 20px #e3cbc100}}
+.now{position:absolute;left:54px;right:0;height:1px;background:var(--pearl);pointer-events:none;z-index:3}
+.now::before{content:"";position:absolute;left:-6px;top:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--pearl)}
+#pick{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);min-height:128px}#pick>b{font:500 24px/1.2 Cormorant,Georgia,serif}
+#pick div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.side{padding:30px 30px 32px;border-left:1px solid var(--line);background:#1b191ef2}
+fieldset{border:0;margin:0 0 22px;padding:0}legend{padding:0;color:var(--soft);margin-bottom:8px}
+.svc button{display:grid;grid-template-columns:1fr auto;gap:0 12px;width:100%;padding:9px 0;text-align:left;border-top:1px solid var(--line);line-height:1.35;transition:padding .2s,background .2s}
+.svc button:last-child{border-bottom:1px solid var(--line)}
+.svc b{font-weight:400}.svc small{font-size:14px;color:var(--soft)}.svc button:hover{color:var(--pearl)}
+.svc [aria-pressed=true]{background:var(--pearl);color:var(--dark)!important;padding-inline:12px}.svc [aria-pressed=true] small{color:#5a494a}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#days .chip{padding:5px 0;line-height:1.2;font-size:14px}#days b{display:block;font:500 21px/1.1 Cormorant,Georgia,serif;font-variant-numeric:lining-nums}
+#times{max-height:144px;overflow-y:auto}#times .chip{padding:0 11px;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#err{color:#f0b9ab;min-height:27px;margin:10px 0}
+form .go{width:100%}
+#done h3{font-size:38px}#done p{margin:16px 0 26px}#done button{border:1px solid var(--pearl);padding:0 22px}#done button:hover{background:var(--pearl);color:var(--dark)}
+@media(max-width:960px){.lead,.stage{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:560px){body{font-size:16px}nav a:not(.in){display:none}#kinds{gap:2px 22px}.glass{padding:20px 14px 18px}.side{padding:24px 16px}.heads,.rows{grid-template-columns:40px repeat(3,minmax(0,1fr));gap:0 5px}.heads b{font-size:19px}.hour{font-size:13px}.glow{left:-16px}.glow.r{right:-16px}.bk{padding:1px 6px;font-size:13px}.now{left:40px}.top h2{font-size:25px}}
+</style>
+<header class="band hero">
+  <svg class="silk" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1"><stop offset="0" stop-color="#0d0c0f"/><stop offset=".3" stop-color="#211e24"/><stop offset=".52" stop-color="#4a4046"/><stop offset=".62" stop-color="#2a262c"/><stop offset="1" stop-color="#0d0c0f"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131215" stop-opacity=".25"/><stop offset=".45" stop-color="#131215" stop-opacity=".62"/><stop offset=".9" stop-color="#131215"/></linearGradient>
+      <path id="f" d="M0-20C90 180-70 380 40 600S-30 860 20 1020H230C170 840 270 760 210 560S250 160 170-20Z" fill="url(#g1)"/>
+    </defs>
+    <rect width="1200" height="1000" fill="#0f0e11"/>
+    <use href="#f" x="-90"/><use href="#f" transform="translate(70) scale(1.25 1)"/><use href="#f" transform="translate(470) scale(-1.1 1)"/><use href="#f" transform="translate(430) scale(.8 1)"/><use href="#f" transform="translate(560) scale(1.5 1)"/><use href="#f" transform="translate(1030) scale(-1 1)"/><use href="#f" transform="translate(940) scale(1.3 1)"/>
+    <rect width="1200" height="1000" fill="url(#g2)"/>
+  </svg>
+  <nav aria-label="Разделы">
+    <b>XNotice</b>
+    <a href="#salons">Примеры</a><a href="#records">Учёт</a><a href="#prices">Цены</a>
+    <a class="in" href="#request">Подключить салон</a>
+  </nav>
+  <div class="lead">
+    <h1>Клиент записался сам, а&nbsp;запись уже в&nbsp;журнале</h1>
+    <p>XNotice принимает записи в салон даже ночью и ведёт учёт: кто пришёл, к какому мастеру и на какую сумму. Попробуйте: запишитесь в форме и найдите себя в журнале.</p>
+  </div>
+  <div id="kinds" role="group" aria-label="Тип салона"></div>
+  <div class="stage" id="demo">
+    <div class="glass">
+      <div class="top"><h2 id="date" aria-live="polite"></h2><button id="prev" aria-label="Предыдущий день">‹</button><button id="next" aria-label="Следующий день">›</button></div>
+      <div class="heads" id="heads"></div>
+      <div class="rows" id="rows"></div>
+      <div id="pick" aria-live="polite"></div>
+    </div>
+    <div class="side">
+      <form id="book" novalidate>
+        <h3 id="salon" style="margin-bottom:20px"></h3>
+        <fieldset><legend>Услуга</legend><div class="svc" id="svc"></div></fieldset>
+        <fieldset><legend>Мастер</legend><div class="chips" id="who"></div></fieldset>
+        <fieldset><legend>День</legend><div id="days"></div></fieldset>
+        <fieldset><legend>Время</legend><div class="chips" id="times"></div></fieldset>
+        <div class="two"><label for="name">Имя<input id="name" autocomplete="off" maxlength="40" placeholder="Анна"></label><label for="phone">Телефон<input id="phone" type="tel" autocomplete="off" maxlength="20" placeholder="Необязательно"></label></div>
+        <p id="err" role="alert"></p>
+        <button class="go">Записаться</button>
+      </form>
+      <div id="done" hidden tabindex="-1"></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">Свет по краям журнала ярче там, где час занят плотнее. Салоны, мастера и клиенты вымышлены.</p>
+</header>
+
+<style>
+#salons{padding-top:clamp(30px,4vw,56px)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.row button{display:grid;grid-template-rows:auto auto auto;align-content:space-between;justify-items:start;gap:18px;padding:30px 26px;text-align:left;min-height:430px;border-left:1px solid var(--line);transition:background .25s}
+.row button:first-child{border-left:0}.row button:hover{background:var(--up)}
+.row h3{font-size:32px;margin-bottom:10px}.row span{color:var(--soft)}.row h3{color:var(--ink)}
+.row svg{width:min(100%,190px);height:auto;justify-self:center;fill:var(--bg);stroke:var(--pearl);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.row button:hover svg{fill:var(--up)}
+.row u{text-decoration-color:var(--pearl);text-decoration-thickness:1px;text-underline-offset:7px}
+@media(max-width:960px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row button{min-height:370px}.row button:nth-child(3){border-left:0}.row button:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.row button{min-height:320px;padding:20px 12px}.row h3{font-size:25px}.row span{font-size:15px}.row svg{width:120px}}
+</style>
+<section class="band" id="salons">
+  <h2>Примеры для разных салонов</h2>
+  <p class="sub">У каждого свои услуги, длительность и мастера. Выберите салон, и демо наверху перестроится под него.</p>
+  <div class="row" id="gallery"></div>
+</section>
+
+<style>
+#records{background:var(--up)}
+.acc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px 88px;margin-top:48px}
+.sum{display:flex;flex-wrap:wrap;gap:16px 52px;margin-bottom:38px;color:var(--soft)}
+.sum b{display:block;color:var(--ink);font:500 clamp(46px,5.6vw,72px)/1 Cormorant,Georgia,serif;font-variant-numeric:lining-nums}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.bar b{font:500 23px/1 Cormorant,Georgia,serif}
+.bar i{display:block;height:3px;background:#39353c}.bar i span{display:block;height:100%;background:var(--pearl);transition:width .4s}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+.client{padding-bottom:26px;border-bottom:1px solid var(--line)}.client h3{font-size:40px}
+.client dl{display:grid;grid-template-columns:auto 1fr;gap:8px 26px;margin:20px 0 0}.client dt{color:var(--soft)}.client dd{margin:0}
+.sms{margin-top:26px;padding:18px 20px;background:#2b272e;max-width:430px}
+@media(max-width:860px){.acc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.bar{grid-template-columns:68px minmax(0,1fr) auto;gap:12px;font-size:15px}}
+</style>
+<section class="band" id="records">
+  <h2>Вечером видно, как прошёл день</h2>
+  <p class="sub">Цифры считаются из журнала наверху. Отметьте, что кто-то не пришёл, и сумма изменится.</p>
+  <div class="acc">
+    <div><div class="sum" id="sum"></div><div id="bars"></div></div>
+    <div><div class="client" id="client"></div><div class="sms" id="sms"></div><p class="note" style="margin-top:12px">Так выглядит напоминание. В демо оно не отправляется.</p></div>
+  </div>
+</section>
+
+<style>
+.list{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px 88px;margin-top:44px;align-items:start}
+.list label{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 18px;align-items:start;padding:24px 0;border-top:1px solid var(--line);cursor:pointer;color:var(--ink)}
+.list label:last-child{border-bottom:1px solid var(--line)}
+.list input{appearance:none;width:22px;height:22px;min-height:0;margin:5px 0 0;border:1px solid #8a7f83;display:grid;place-content:center;cursor:pointer}
+.list input:checked{background:var(--pearl);border-color:var(--pearl)}
+.list input:checked::before{content:"";width:11px;height:6px;border:solid var(--dark);border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg)}
+.list input:focus-visible{outline:2px solid var(--pearl);outline-offset:3px}
+.list strong{font:500 28px/1.15 Cormorant,Georgia,serif}.list label b{font-weight:400;white-space:nowrap;text-align:right;line-height:32px}
+.list small{grid-column:2/-1;font-size:16px;color:var(--soft)}
+.total{padding:34px 32px;border:1px solid var(--pearl)}.total p{color:var(--soft)}
+.total b{display:block;font:500 clamp(46px,5vw,64px)/1.05 Cormorant,Georgia,serif;font-variant-numeric:lining-nums}.total b+p{margin-top:20px}.total .go{width:100%;margin-top:30px}
+@media(max-width:860px){.list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="prices">
+  <h2>Услуги и цены</h2>
+  <p class="sub">Отметьте нужное, сумма посчитается сама. Цены в демо примерные.</p>
+  <div class="list"><div id="offers"></div><div class="total" id="total" aria-live="polite"></div></div>
+</section>
+
+<style>
+#request{background:var(--up)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 88px}
+.ask form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}.ask .w{grid-column:1/-1}
+#lerr{color:#f0b9ab}
+#sent h3{font-size:38px}#sent pre{white-space:pre-wrap;font:inherit;margin:18px 0;padding:18px 0;border:solid var(--line);border-width:1px 0}#sent button{border:1px solid var(--pearl);padding:0 20px;margin:0 8px 14px 0}#sent button:hover{background:var(--pearl);color:var(--dark)}#sent p{color:var(--soft)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 30px;padding:34px max(18px,calc((100vw - 1200px)/2));color:var(--soft)}
+footer b{font:500 27px/1 Cormorant,Georgia,serif;color:var(--ink)}
+@media(max-width:860px){.ask{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ask form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="request">
+  <div class="ask">
+    <div><h2>Подключить свой салон</h2><p class="sub">Расскажите, чем занимается салон и сколько в нём мастеров. По заявке будет понятно, какие услуги и расписание занести первыми.</p></div>
+    <div>
+      <form id="lead" novalidate>
+        <label class="w" for="lname">Название салона<input id="lname" maxlength="60" autocomplete="off"></label>
+        <label for="lkind">Чем занимаетесь<select id="lkind"></select></label>
+        <label for="lnum">Сколько мастеров<input id="lnum" type="number" min="1" max="99" value="3"></label>
+        <label class="w" for="lcontact">Телефон или Telegram<input id="lcontact" maxlength="60" autocomplete="off"></label>
+        <p class="w" id="lerr" role="alert"></p>
+        <button class="go w">Собрать заявку</button>
+      </form>
+      <div id="sent" hidden tabindex="-1"></div>
+    </div>
+  </div>
+</section>
+<footer><b>XNotice</b><span>Демо-сайт. Записи и заявки остаются на этой странице и никуда не отправляются.</span></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const OPEN=600, CLOSE=1200, PX=22/30;
+const rub=n=>n.toLocaleString('ru-RU')+'\u00a0₽', hm=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const plural=(n,a,b,c)=>n+' '+(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
+const dur=d=>d<60?d+' мин':(d/60|0)+' ч'+(d%60?' '+d%60+' мин':'');
+
+/* Типы салонов: услуга, минуты, цена */
+const K={
+ barber:{t:'Барбершоп',salon:'Северный клипер',m:['Илья','Тимур','Саша'],s:[['Мужская стрижка',60,1800],['Стрижка и борода',90,2700],['Оформление бороды',30,1200],['Детская стрижка',60,1400]],cl:['Артём','Никита','Павел','Роман','Егор','Денис','Марк','Глеб'],tip:'Виски покороче, без укладки'},
+ nails:{t:'Маникюр',salon:'Лак и точка',m:['Вера','Алина','Соня'],s:[['Маникюр с покрытием',90,2300],['Маникюр без покрытия',60,1400],['Педикюр',90,2800],['Снятие покрытия',30,500]],cl:['Катя','Ольга','Лена','Юля','Ника','Даша','Инна','Рита'],tip:'Короткий квадрат, тёмные оттенки'},
+ brows:{t:'Брови и ресницы',salon:'Дуга',m:['Майя','Лиза','Кира'],s:[['Коррекция и окрашивание',60,1700],['Ламинирование бровей',60,2200],['Ламинирование ресниц',90,2600],['Коррекция воском',30,900]],cl:['Полина','Настя','Тоня','Женя','Варя','Ира','Яна','Мила'],tip:'Мягкий изгиб, тёплый коричневый'},
+ massage:{t:'Массаж',salon:'Тихая комната',m:['Олег','Зоя','Рустам'],s:[['Массаж спины',60,2500],['Общий массаж',90,3800],['Шея и плечи',30,1500],['Спортивный массаж',60,3000]],cl:['Виктор','Анна','Сергей','Галя','Антон','Мария','Лев','Тая'],tip:'Средний нажим, правое плечо аккуратно'}};
+const OF=[['Страница записи и журнал','Услуги, мастера и расписание вашего салона',15000,0],['Telegram-бот','Записывает клиентов и напоминает о визите',12000,0],['Перенос клиентов','Занесём базу из тетради или таблицы',4000,0],['Поддержка','Правки услуг и цен, помощь с журналом',0,2500]];
+
+/* Тонкие рисунки, поле 200 на 200 */
+const ART={
+ barber:`<path d="M94 104 62 168M106 104l32 64"/><ellipse cx="54" cy="176" rx="15" ry="19" transform="rotate(24 54 176)"/><ellipse cx="146" cy="176" rx="15" ry="19" transform="rotate(-24 146 176)"/><path d="M104 112 136 14q5-9 8 1L112 118z"/><path d="M96 112 64 14q-5-9-8 1L88 118z"/><path d="M138 24 106 108M62 24l32 84"/><circle cx="100" cy="106" r="3.5"/>`,
+ nails:`<path d="M78 84q-26 10-26 46v42q0 16 16 16h64q16 0 16-16v-42q0-36-26-46z"/><path d="M62 128q38 12 76 0v40q0 10-10 10H72q-10 0-10-10z"/><path d="M86 84 90 12q10-5 20 0l4 72z"/><path d="M84 76h32M98 20v50M72 138v28"/>`,
+ brows:`<path d="M28 74Q86 18 172 58 96 36 28 74z"/><path d="M36 112q64 54 128 0" fill="none"/>${[0,1,2,3,4,5,6,7,8].map(i=>{const t=i/8,x=42+t*116,y=116+Math.sin(t*3.1416)*23;return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${((t-.5)*14).toFixed(1)} 16 ${((t-.5)*46).toFixed(1)} 30" fill="none"/>`}).join('')}`,
+ massage:`<path d="M18 184h164M44 192h112" /><ellipse cx="100" cy="162" rx="64" ry="20"/><ellipse cx="104" cy="126" rx="48" ry="17"/><ellipse cx="97" cy="96" rx="33" ry="13"/><path d="M98 83Q92 48 118 16" fill="none"/><path d="M112 30q24-22 44-10-14 22-44 10z"/><path d="M103 50Q76 40 62 54q20 16 41-4z"/>`};
+
+/* Данные журнала */
+const base=new Date(); base.setHours(0,0,0,0);
+const dayDate=d=>new Date(base.getFullYear(),base.getMonth(),base.getDate()+d);
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+function seed(kind){let r=kind.length*97+kind.charCodeAt(0)*13;const rnd=()=>(r=(r*1103515245+12345)%2147483648)/2147483648,k=K[kind],a=[];let c=0;
+ for(let d=0;d<7;d++)for(let m=0;m<3;m++){let t=OPEN+(rnd()*3|0)*30;while(t<CLOSE-30){const s=rnd()*4|0,L=k.s[s][1];if(t+L>CLOSE)break;if(rnd()<.64-d*.05)a.push({id:kind+d+m+t,d,m,t,s,n:k.cl[(c+=3)%8],p:'',v:1+(rnd()*9|0),st:''});t+=L+(rnd()<.45?30:0)}}
+ return a}
+let S={k:'barber',d:nowMin()<1020?0:1,b:{},sel:'',cut:null,f:{s:0,m:-1,t:-1},done:'',of:[1,1,0,1],sent:''};
+for(const k in K)S.b[k]=seed(k);
+
+const list=()=>S.b[S.k].filter(x=>x.d==S.d), busy=(m,t,e)=>list().some(x=>x.m==m&&x.t<e&&x.t+K[S.k].s[x.s][1]>t);
+const fits=(m,t,L)=>t>=OPEN&&t+L<=CLOSE&&!(S.d==0&&t<=nowMin())&&!busy(m,t,t+L);
+const freeM=(t,L)=>[0,1,2].find(m=>(S.f.m<0||S.f.m==m)&&fits(m,t,L));
+const long=d=>{const s=dayDate(d).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});return s[0].toUpperCase()+s.slice(1)};
+const press=(on,cls,data,html)=>`<button type="button" class="${cls}" aria-pressed="${!!on}" ${data}>${html}</button>`;
+
+function draw(){const k=K[S.k],L=k.s[S.f.s][1],day=list();
+ $('kinds').innerHTML=Object.entries(K).map(([i,x])=>press(i==S.k,'chip',`data-k="${i}"`,x.t)).join('');
+ $('salon').textContent='Запись в «'+k.salon+'»';
+ $('date').textContent=long(S.d); $('prev').disabled=S.d==0; $('next').disabled=S.d==6;
+ $('heads').innerHTML='<span></span>'+k.m.map(x=>`<b>${x}</b>`).join('');
+ let h='';const G=[];
+ for(let i=0;i<10;i++){const a=OPEN+i*60;let on=0;for(let m=0;m<3;m++)for(const t of[a,a+30])on+=busy(m,t,t+30);
+  h+=`<span class="hour" style="top:${i*44}px">${hm(a)}</span>`;G.push(`rgba(250,226,213,${(.08+on/6*.92).toFixed(2)}) ${i*10+5}%`)}
+ h+=['','r'].map(c=>`<span class="glow ${c}" style="background:linear-gradient(${G.join()})"></span>`).join('');
+ h+='<span></span>';
+ for(let m=0;m<3;m++){h+=`<div class="col m${m}" style="grid-column:${m+2}">`;
+  for(let t=OPEN;t<CLOSE;t+=30)if(fits(m,t,30))h+=`<button type="button" class="free" tabindex="-1" data-m="${m}" data-t="${t}" style="top:${(t-OPEN)*PX}px" aria-label="Записать: ${k.m[m]}, ${hm(t)}">${hm(t)}</button>`;
+  h+=day.filter(x=>x.m==m).map(x=>{const q=k.s[x.s];return `<button type="button" class="bk ${x.st} ${x.nw?'new':''}" data-b="${x.id}" aria-pressed="${S.sel==x.id}" style="top:${(x.t-OPEN)*PX+1}px;height:${q[1]*PX-2}px" aria-label="${esc(x.n)}, ${hm(x.t)}, ${q[0]}"><b>${esc(x.n)}</b>${q[1]>30?`<span>${q[0]}</span>`:''}</button>`}).join('')+'</div>'}
+ const n=nowMin(); if(S.d==0&&n>OPEN&&n<CLOSE)h+=`<span class="now" style="top:${(n-OPEN)*PX}px"></span>`;
+ $('rows').innerHTML=h;
+ const x=day.find(b=>b.id==S.sel);
+ $('pick').innerHTML=S.cut?`Запись отменена: ${esc(S.cut.n)}, ${hm(S.cut.t)}.<div><button class="chip" data-a="undo">Вернуть</button></div>`:x?`<b>${esc(x.n)}</b>, ${hm(x.t)}–${hm(x.t+k.s[x.s][1])}, ${k.m[x.m]}<br>${k.s[x.s][0]}, ${rub(k.s[x.s][2])}<div>${press(x.st=='ok','chip','data-a="ok"','Визит состоялся')}${press(x.st=='no','chip','data-a="no"','Не пришёл')}<button class="chip" data-a="cut">Отменить</button></div>`:`<span class="note">Нажмите на запись, чтобы отметить визит. Нажмите на свободное время, чтобы записать клиента.</span>`;
+ $('svc').innerHTML=k.s.map((q,i)=>press(i==S.f.s,'',`data-s="${i}"`,`<span>${q[0]}</span><b>${rub(q[2])}</b><small>${dur(q[1])}</small>`)).join('');
+ $('who').innerHTML=['Любой',...k.m].map((q,i)=>press(i-1==S.f.m,'chip',`data-w="${i-1}"`,q)).join('');
+ $('days').innerHTML=[0,1,2,3,4,5,6].map(d=>{const q=dayDate(d);return press(d==S.d,'chip',`data-d="${d}" aria-label="${long(d)}"`,`${q.toLocaleDateString('ru-RU',{weekday:'short'})}<b>${q.getDate()}</b>`)}).join('');
+ const T=[];for(let t=OPEN;t+L<=CLOSE;t+=30)if(freeM(t,L)!=null)T.push(t);
+ if(!T.includes(S.f.t))S.f.t=-1;
+ $('times').innerHTML=T.length?T.map(t=>press(t==S.f.t,'chip',`data-t="${t}"`,hm(t))).join(''):'<span class="note">На этот день окон под эту услугу нет. Выберите другой день или мастера.</span>';
+ $('book').hidden=!!S.done; $('done').hidden=!S.done; if(S.done)$('done').innerHTML=`<h3>Вы записаны</h3><p>${esc(S.done)}</p><button type="button" id="again">Записать ещё</button>`;
+ /* учёт */
+ const live=day.filter(b=>b.st!='no'), money=live.reduce((a,b)=>a+k.s[b.s][2],0), no=day.length-live.length;
+ $('sum').innerHTML=`<span><b>${rub(money)}</b>по журналу на ${dayDate(S.d).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</span><span><b>${day.length}</b>${plural(day.length,'запись','записи','записей').split(' ')[1]} у трёх мастеров</span><span><b>${no}</b>не пришли</span>`;
+ $('bars').innerHTML=k.m.map((q,m)=>{const a=live.filter(b=>b.m==m),w=Math.round(a.reduce((z,b)=>z+k.s[b.s][1],0)/6);return `<div class="bar"><b>${q}</b><i role="img" aria-label="Занято ${w}% дня"><span style="width:${w}%"></span></i><em>${w}%, ${rub(a.reduce((z,b)=>z+k.s[b.s][2],0))}</em></div>`}).join('')+'<p class="note" style="margin-top:10px">Полоса показывает, какая часть рабочего дня занята.</p>';
+ const c=x||day.find(b=>b.nw)||day[0];
+ if(c){const q=k.s[c.s],w=c.v||1;$('client').innerHTML=`<h3>${esc(c.n)}</h3><dl><dt>Телефон</dt><dd>${esc(c.p||'не указан')}</dd><dt>Визиты</dt><dd>${w==1?'первый визит':plural(w,'визит','визита','визитов')}</dd><dt>Запись</dt><dd>${q[0]}, ${k.m[c.m]}</dd><dt>Заметка</dt><dd>${w==1?'появится после визита':k.tip}</dd></dl>`;
+  $('sms').textContent=`${c.n}, ждём вас ${dayDate(c.d).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})} в ${hm(c.t)}. ${q[0]}, мастер ${k.m[c.m]}. «${k.salon}»`}
+ else{$('client').innerHTML='<h3>Записей пока нет</h3><p>Запишите первого клиента в форме наверху.</p>';$('sms').textContent='Напоминание появится вместе с записью.'}
+ const one=OF.reduce((a,o,i)=>a+(S.of[i]?o[2]:0),0), mon=OF.reduce((a,o,i)=>a+(S.of[i]?o[3]:0),0);
+ $('total').innerHTML=`<p>Один раз</p><b>${rub(one)}</b><p>Каждый месяц</p><b>${rub(mon)}</b><a class="go" href="#request">Перейти к заявке</a>`;
+ $('lead').hidden=!!S.sent; $('sent').hidden=!S.sent; if(S.sent)$('sent').innerHTML=`<h3>Заявка собрана</h3><pre>${esc(S.sent)}</pre><button type="button" id="copy">Скопировать</button><button type="button" id="redo">Изменить</button><p>Это демо: заявка никуда не ушла.</p>`;
+}
+const setKind=k=>{S.k=k;S.sel='';S.cut=null;S.done='';S.f={s:0,m:-1,t:-1};$('err').textContent='';$('lkind').value=k;draw()};
+const setDay=d=>{S.d=d;S.sel='';S.cut=null;draw()};
+const near=e=>{const r=e.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)e.scrollIntoView({block:'start'})};
+
+$('gallery').innerHTML=Object.entries(K).map(([i,k])=>`<button type="button" data-g="${i}"><span><h3>${k.t}</h3>«${k.salon}»<br>${k.s[0][0]}, ${rub(k.s[0][2])}</span><svg viewBox="0 0 200 200" aria-hidden="true">${ART[i]}</svg><u>Открыть в демо</u></button>`).join('');
+$('offers').innerHTML=OF.map((o,i)=>`<label for="of${i}"><input type="checkbox" id="of${i}"><strong>${o[0]}</strong><b>${o[2]?rub(o[2]):rub(o[3])+' в месяц'}</b><small>${o[1]}</small></label>`).join('');
+$('lkind').innerHTML=Object.entries(K).map(([i,k])=>`<option value="${i}">${k.t}</option>`).join('')+'<option value="other">Другое</option>';
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset,k=K[S.k];
+ if(D.k)setKind(D.k);
+ else if(D.g){setKind(D.g);$('kinds').scrollIntoView({block:'start'})}
+ else if(D.b){S.sel=S.sel==D.b?'':D.b;S.cut=null;draw()}
+ else if(D.a){const a=S.b[S.k],x=a.find(q=>q.id==S.sel);
+  if(D.a=='undo'){a.push(S.cut);S.sel=S.cut.id;S.cut=null}
+  else if(D.a=='cut'){S.cut=x;S.b[S.k]=a.filter(q=>q!=x);S.sel=''}
+  else x.st=x.st==D.a?'':D.a;
+  draw()}
+ else if(D.m){S.done='';S.f.m=+D.m;const t=+D.t;if(!fits(S.f.m,t,k.s[S.f.s][1]))S.f.s=k.s.findIndex(q=>fits(S.f.m,t,q[1]));S.f.t=t;$('err').textContent='';draw();near($('book'));$('name').focus({preventScroll:true})}
+ else if(D.s){S.f.s=+D.s;draw()}
+ else if(D.w){S.f.m=+D.w;draw()}
+ else if(D.d)setDay(+D.d);
+ else if(D.t){S.f.t=+D.t;$('err').textContent='';draw()}
+ else if(b.id=='prev')setDay(S.d-1);
+ else if(b.id=='next')setDay(S.d+1);
+ else if(b.id=='again'){S.done='';S.f.t=-1;draw();near($('book'))}
+ else if(b.id=='redo'){S.sent='';draw()}
+ else if(b.id=='copy')navigator.clipboard.writeText(S.sent).then(()=>b.textContent='Скопировано',()=>b.textContent='Выделите текст вручную');
+});
+$('book').addEventListener('submit',e=>{e.preventDefault();const k=K[S.k],q=k.s[S.f.s],n=$('name').value.trim();
+ if(S.f.t<0)return $('err').textContent='Выберите время.';
+ if(!n){$('err').textContent='Напишите имя, чтобы мастер знал, кого ждать.';return $('name').focus()}
+ const m=freeM(S.f.t,q[1]);if(m==null){$('err').textContent='Это время уже заняли. Выберите другое.';return draw()}
+ const x={id:'n'+Date.now(),d:S.d,m,t:S.f.t,s:S.f.s,n,p:$('phone').value.trim(),v:1,st:'',nw:1};
+ S.b[S.k].forEach(b=>delete b.nw);S.b[S.k].push(x);S.sel=x.id;S.cut=null;
+ S.done=`${n}, ${long(S.d).toLowerCase()}, ${hm(x.t)}. ${q[0]}, мастер ${k.m[m]}, ${rub(q[2])}.`;
+ $('name').value=$('phone').value='';$('err').textContent='';draw();$('done').focus({preventScroll:true});
+ if(innerWidth<961)$('demo').scrollIntoView({block:'start'});else near($('done'))});
+$('offers').addEventListener('change',e=>{S.of[+e.target.id.slice(2)]=+e.target.checked;draw()});
+$('lead').addEventListener('submit',e=>{e.preventDefault();const a=$('lname').value.trim(),c=$('lcontact').value.trim();
+ if(!a||!c){$('lerr').textContent=a?'Укажите телефон или Telegram для ответа.':'Напишите название салона.';return(a?$('lcontact'):$('lname')).focus()}
+ $('lerr').textContent='';
+ S.sent=`Салон: ${a}\nНаправление: ${$('lkind').selectedOptions[0].text}\nМастеров: ${$('lnum').value||'не указано'}\nКонтакт: ${c}\nНужно: ${OF.filter((o,i)=>S.of[i]).map(o=>o[0].toLowerCase()).join(', ')||'подобрать вместе'}`;
+ draw();$('sent').focus()});
+
+const F=['name','phone','lname','lkind','lnum','lcontact'];
+const start=d=>{try{if(d?.S?.b?.barber){S=d.S;F.forEach(i=>{if(d.v[i]!=null)$(i).value=d.v[i]})}}catch{}OF.forEach((o,i)=>$('of'+i).checked=!!S.of[i]);draw()};
+window.claude?.hot?.snapshot?.(()=>({S,v:Object.fromEntries(F.map(i=>[i,$(i).value]))}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
